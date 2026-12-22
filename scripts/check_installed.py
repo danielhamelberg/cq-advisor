@@ -3,10 +3,9 @@
 import argparse
 import asyncio
 import json
-from pathlib import Path
 import shutil
 import subprocess
-import sys
+import sysconfig
 import tempfile
 
 from mcp import Client, StdioServerParameters
@@ -22,7 +21,7 @@ async def verify(directory, command, args, quick):
     from cq_advisor.catalog import COMMANDS
     from cq_advisor.agent import details
 
-    executable = shutil.which("cq-advisor", path=str(Path(sys.executable).parent))
+    executable = shutil.which("cq-advisor", path=sysconfig.get_path("scripts"))
     check(executable, "missing installed CLI")
 
     def cli(*flags, raw=""):
@@ -69,7 +68,7 @@ if __name__ == "__main__":
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--server",nargs=argparse.REMAINDER)
     options = parser.parse_args()
-    default = shutil.which("cq-advisor-mcp",path=str(Path(sys.executable).parent))
+    default = shutil.which("cq-advisor-mcp", path=sysconfig.get_path("scripts"))
     argv = options.server or [default]
     check(argv[0], "missing installed server")
     with tempfile.TemporaryDirectory(prefix="cq agent ") as tmp:
