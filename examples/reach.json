@@ -1,0 +1,69 @@
+{
+  "case": {
+    "objective": "Choose the shelf display",
+    "metric": "supported result less costs",
+    "target": "premium only if engagement governs and response is low",
+    "prior": {
+      "cost/independent": 0.25,
+      "cost/copy-ok": 0.125,
+      "cost/copy-low": 0.125,
+      "engagement/independent": 0.25,
+      "engagement/copy-ok": 0.125,
+      "engagement/copy-low": 0.125
+    },
+    "budget": 0.12,
+    "decisions": {
+      "premium": {
+        "cost/independent": 0.0,
+        "cost/copy-ok": 0.0,
+        "cost/copy-low": 0.0,
+        "engagement/independent": 0.0,
+        "engagement/copy-ok": 0.0,
+        "engagement/copy-low": 1.0
+      },
+      "standard": {
+        "cost/independent": 1.0,
+        "cost/copy-ok": 1.0,
+        "cost/copy-low": 1.0,
+        "engagement/independent": 1.0,
+        "engagement/copy-ok": 1.0,
+        "engagement/copy-low": 0.0
+      }
+    },
+    "probes": {
+      "owner": {
+        "cost": 0.06,
+        "predictions": {
+          "cost/independent": "cost",
+          "cost/copy-ok": "cost",
+          "cost/copy-low": "cost",
+          "engagement/independent": "engagement",
+          "engagement/copy-ok": "engagement",
+          "engagement/copy-low": "engagement"
+        }
+      },
+      "lineage": {
+        "cost": 0.01,
+        "predictions": {
+          "cost/independent": "separate",
+          "cost/copy-ok": "shared",
+          "cost/copy-low": "shared",
+          "engagement/independent": "separate",
+          "engagement/copy-ok": "shared",
+          "engagement/copy-low": "shared"
+        }
+      },
+      "direct": {
+        "cost": 0.08,
+        "predictions": {
+          "cost/independent": "normal",
+          "cost/copy-ok": "normal",
+          "cost/copy-low": "low",
+          "engagement/independent": "normal",
+          "engagement/copy-ok": "normal",
+          "engagement/copy-low": "low"
+        }
+      }
+    }
+  }
+}

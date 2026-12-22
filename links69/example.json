@@ -1,0 +1,14 @@
+{
+  "scope": "stock-v1",
+  "current": true,
+  "reviewed": true,
+  "budget": 3,
+  "labels": ["count", "quantity", "total", "cost"],
+  "rows": [
+    {"id": "unit", "value": 10, "price": 3, "weights": {"count": 5, "quantity": 3}},
+    {"id": "line", "value": 10, "price": 1, "weights": {"count": 2, "quantity": 4, "total": 3}},
+    {"id": "sum", "value": 10, "price": 2, "weights": {"quantity": 2, "total": 3}},
+    {"id": "amount", "value": 10, "price": 1, "weights": {"cost": 1}}
+  ],
+  "history": []
+}

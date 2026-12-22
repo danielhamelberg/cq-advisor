@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "scope": "catalog.r1.host1.rules1",
+  "unit_value": 100,
+  "loss_price": 150,
+  "shift_bps": 500,
+  "history_share_bps": 10000,
+  "overhead": 2,
+  "reserve": 100,
+  "budget": 200,
+  "max_calls": 2,
+  "reviewed": true,
+  "current": true,
+  "complete": true,
+  "history": [
+    {
+      "id": "pair0",
+      "scope": "catalog.r1.host1.rules1",
+      "source": "north",
+      "possible": 10,
+      "gain": 5,
+      "loss": 0,
+      "acquisition": 12,
+      "verified": true
+    },
+    {
+      "id": "pair1",
+      "scope": "catalog.r1.host1.rules1",
+      "source": "south",
+      "possible": 10,
+      "gain": 4,
+      "loss": 1,
+      "acquisition": 12,
+      "verified": true
+    },
+    {
+      "id": "pair2",
+      "scope": "catalog.r1.host1.rules1",
+      "source": "east",
+      "possible": 10,
+      "gain": 6,
+      "loss": 0,
+      "acquisition": 12,
+      "verified": true
+    },
+    {
+      "id": "pair3",
+      "scope": "catalog.r1.host1.rules1",
+      "source": "west",
+      "possible": 10,
+      "gain": 4,
+      "loss": 0,
+      "acquisition": 12,
+      "verified": true
+    }
+  ],
+  "batches": [
+    {
+      "id": "done",
+      "source": "new.done",
+      "possible": 0,
+      "estimate": 10
+    },
+    {
+      "id": "small",
+      "source": "new.small",
+      "possible": 1,
+      "estimate": 55
+    },
+    {
+      "id": "largest",
+      "source": "new.largest",
+      "possible": 8,
+      "estimate": 80
+    },
+    {
+      "id": "urgent",
+      "source": "new.urgent",
+      "possible": 4,
+      "estimate": 24
+    },
+    {
+      "id": "optional",
+      "source": "new.optional",
+      "possible": 3,
+      "estimate": 70
+    }
+  ]
+}

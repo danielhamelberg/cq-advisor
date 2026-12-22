@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cq-advisor"
+dynamic = ["version"]
+description = "Choose the next experiment under a budget with an offline JSON CLI and optional local MCP server."
+authors = [{name = "Daniel Hamelberg"}]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["ai-agents", "mcp", "experiment-design", "decision-support", "codex"]
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp==2.4.0"]
+
+[project.scripts]
+cq-advisor = "cq_advisor.__main__:main"
+cq-advisor-mcp = "cq_advisor.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/danielhamelberg/cq-advisor"
+Issues = "https://github.com/danielhamelberg/cq-advisor/issues"
+Documentation = "https://github.com/danielhamelberg/cq-advisor/blob/main/QUICKSTART.md"
+
+[tool.hatch.version]
+path = "cq_advisor/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cq_advisor", "retry67", "scope68", "links69", "decision70", "pressure70", "vote71", "ceiling72", "batch73", "small73", "guard74", "switch74"]
+exclude = ["**/test_*.py"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples" = "cq_advisor/_assets/examples"
+"skills/cq-experiment" = "cq_advisor/_assets/skills/cq-experiment"
+"ALLOWANCE-GUIDE.md" = "cq_advisor/_assets/ALLOWANCE-GUIDE.md"
+"EXCEPTION-GUIDE.md" = "cq_advisor/_assets/EXCEPTION-GUIDE.md"
+"MATCH-GUIDE.md" = "cq_advisor/_assets/MATCH-GUIDE.md"
+"CONSULT-GUIDE.md" = "cq_advisor/_assets/CONSULT-GUIDE.md"
+"COLLISION-GUIDE.md" = "cq_advisor/_assets/COLLISION-GUIDE.md"
+"WORTH-GUIDE.md" = "cq_advisor/_assets/WORTH-GUIDE.md"
+"MEASURE-GUIDE.md" = "cq_advisor/_assets/MEASURE-GUIDE.md"
+"SWAP-GUIDE.md" = "cq_advisor/_assets/SWAP-GUIDE.md"
+"HANDOFF-21.md" = "cq_advisor/_assets/HANDOFF-21.md"
+"GROUP-GUIDE.md" = "cq_advisor/_assets/GROUP-GUIDE.md"
+"BATCH-GUIDE.md" = "cq_advisor/_assets/BATCH-GUIDE.md"
+"RETRY-CHECK.md" = "cq_advisor/_assets/RETRY-CHECK.md"
+"PROBE-GUIDE.md" = "cq_advisor/_assets/PROBE-GUIDE.md"
+"DECISION-GUIDE.md" = "cq_advisor/_assets/DECISION-GUIDE.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/*.md", "/LICENSE", "/SHA256SUMS", "/*.py", "/*/*.py", "/*/*.json", "/cq_advisor/cases", "/skills", "/.codex-plugin", "/.github/workflows", "/.gitignore", "/.gitattributes", "/learning", "/docs"]

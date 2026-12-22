@@ -1,0 +1,17 @@
+{
+  "scope": "simulation",
+  "fields": ["unresolved comparisons", "estimated verification minutes"],
+  "fee": 3,
+  "setup": 5,
+  "records": [
+    {"source":"north","unit":"n1","seen":[1,4],"delta":0},
+    {"source":"north","unit":"n2","seen":[3,4],"delta":11},
+    {"source":"north","unit":"n3","seen":[5,8],"delta":7},
+    {"source":"east","unit":"e1","seen":[0,3],"delta":0},
+    {"source":"east","unit":"e2","seen":[3,3],"delta":8},
+    {"source":"east","unit":"e3","seen":[6,2],"delta":10},
+    {"source":"west","unit":"w1","seen":[2,1],"delta":1},
+    {"source":"west","unit":"w2","seen":[3,9],"delta":-1},
+    {"source":"west","unit":"w3","seen":[4,3],"delta":12}
+  ]
+}

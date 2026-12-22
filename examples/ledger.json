@@ -1,0 +1,10 @@
+{
+  "records": [
+    {"id":"x","value":"A","usable_pct":40,"fee":1},
+    {"id":"y","value":"A","usable_pct":80,"fee":20},
+    {"id":"z","value":"B","usable_pct":50,"fee":10}
+  ],
+  "direct":100,
+  "cap":131,
+  "private_mix":false
+}

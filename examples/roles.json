@@ -1,0 +1,8 @@
+{
+  "expression": "((A-B)*C)+B",
+  "inputs": {"A": 11, "B": 4, "C": 3, "D": 4},
+  "tests": [
+    {"inputs": {"A": 11, "B": 4, "C": 3, "D": 2}, "cost": 1}
+  ],
+  "budget": 1
+}

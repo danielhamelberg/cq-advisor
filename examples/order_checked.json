@@ -1,0 +1,95 @@
+{
+  "source": "sample_export",
+  "revision": 1,
+  "budget": 2,
+  "hint": [
+    [
+      0,
+      false,
+      true
+    ]
+  ],
+  "strategy": "protected",
+  "history": [
+    {
+      "source": "sample_export",
+      "revision": 1,
+      "reference": "demo-cycle",
+      "paid": true,
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          null,
+          null
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "source": "sample_export",
+      "revision": 1,
+      "reference": "demo-rank",
+      "paid": true,
+      "rows": [
+        [
+          null,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          null,
+          1,
+          1
+        ]
+      ],
+      "order": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ]
+    }
+  ]
+}

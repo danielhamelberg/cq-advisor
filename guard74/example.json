@@ -1,0 +1,92 @@
+{
+  "scope": "checks74",
+  "current": true,
+  "reviewed": true,
+  "full_report": false,
+  "rule": "recent",
+  "unit": 1,
+  "allowance": 16,
+  "groups": [
+    [
+      {
+        "id": "parser1",
+        "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "estimate": 88,
+        "floor": 78
+      },
+      {
+        "id": "report1",
+        "digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "estimate": 96,
+        "floor": 86
+      },
+      {
+        "id": "index1",
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "estimate": 78,
+        "floor": 68
+      }
+    ],
+    [
+      {
+        "id": "parser2",
+        "digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "estimate": 88,
+        "floor": 78
+      },
+      {
+        "id": "report2",
+        "digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "estimate": 96,
+        "floor": 86
+      },
+      {
+        "id": "index2",
+        "digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "estimate": 78,
+        "floor": 68
+      }
+    ],
+    [
+      {
+        "id": "parser3",
+        "digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "estimate": 88,
+        "floor": 78
+      },
+      {
+        "id": "report3",
+        "digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "estimate": 96,
+        "floor": 86
+      },
+      {
+        "id": "index3",
+        "digest": "9999999999999999999999999999999999999999999999999999999999999999",
+        "estimate": 78,
+        "floor": 68
+      }
+    ],
+    [
+      {
+        "id": "parser4",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "estimate": 88,
+        "floor": 78
+      },
+      {
+        "id": "report4",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "estimate": 96,
+        "floor": 86
+      },
+      {
+        "id": "index4",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "estimate": 78,
+        "floor": 68
+      }
+    ]
+  ],
+  "history": []
+}

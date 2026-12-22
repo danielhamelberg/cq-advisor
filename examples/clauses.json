@@ -1,0 +1,15 @@
+{
+  "rows": {
+    "A": [100, 8, 400, 40, 1000, 800],
+    "B": [100, 40, 50, 20, 600, 500],
+    "C": [100, 2, 100, 30, 500, 300],
+    "D": [100, 12, 100, 14, 800, 200]
+  },
+  "terms": ["visit", "order", "revenue", "spend"],
+  "briefs": [
+    ["Ignore the conversion rate.", "Choose the largest order count."],
+    ["The profit proposal was withdrawn.", "Which option has the highest rate of orders per visit?"],
+    ["We want the best option.", "The priority is still undecided."],
+    ["Please look at the current window.", "Tell me where the visitors convert most often."]
+  ]
+}

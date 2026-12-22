@@ -1,0 +1,16 @@
+{
+  "case": {
+    "objective": "Choose a supported repair plan",
+    "metric": "correct plan less diagnostic cost",
+    "target": "one plan optimal throughout the remaining explanations",
+    "budget": 0.6,
+    "prior": {"stock":0.25,"ink":0.25,"offset":0.25,"roller":0.25},
+    "decisions": {
+      "reroute":{"stock":0,"ink":0,"offset":0,"roller":1},
+      "reprint":{"stock":1,"ink":1,"offset":1,"roller":0}
+    },
+    "probes":{"inspect":{"cost":0.6,"predictions":{"stock":"clear","ink":"clear","offset":"clear","roller":"jam"}}}
+  },
+  "threshold": 1,
+  "floor": 0
+}

@@ -1,0 +1,14 @@
+{
+  "case": {
+    "labels": ["retain", "rework"],
+    "probes": [
+      {"source": "bench", "values": "01", "cost": 1},
+      {"source": "bench", "values": "01", "cost": 1},
+      {"source": "field", "values": "01", "cost": 2},
+      {"source": "archive", "values": "10", "cost": 3}
+    ],
+    "budget": 6,
+    "limit": 3
+  },
+  "observations": []
+}

@@ -1,0 +1,38 @@
+{
+  "source": "import_check",
+  "revision": 1,
+  "desk": 1,
+  "limits": [1, 2],
+  "budget": 5,
+  "tests": {
+    "source_header": {"desk": 1, "cost": 1},
+    "output_header": {"desk": 2, "cost": 2}
+  },
+  "models": [
+    {
+      "id": "sku_first_preserved",
+      "decision": "keep_mapping",
+      "weight": 1,
+      "predictions": {"source_header": "sku,qty", "output_header": "sku,qty"}
+    },
+    {
+      "id": "sku_first_reversed",
+      "decision": "review_mapping",
+      "weight": 1,
+      "predictions": {"source_header": "sku,qty", "output_header": "qty,sku"}
+    },
+    {
+      "id": "qty_first_preserved",
+      "decision": "keep_mapping",
+      "weight": 1,
+      "predictions": {"source_header": "qty,sku", "output_header": "qty,sku"}
+    },
+    {
+      "id": "qty_first_reversed",
+      "decision": "review_mapping",
+      "weight": 1,
+      "predictions": {"source_header": "qty,sku", "output_header": "sku,qty"}
+    }
+  ],
+  "history": []
+}

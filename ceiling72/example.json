@@ -1,0 +1,35 @@
+{
+  "scope": "sample",
+  "mode": "learn",
+  "current": true,
+  "reviewed": true,
+  "limit": 1,
+  "targets": [
+    {
+      "id": "large",
+      "remaining": 6
+    },
+    {
+      "id": "small",
+      "remaining": 2
+    }
+  ],
+  "budget": 2,
+  "batches": [
+    {
+      "id": "wide",
+      "missed": 4,
+      "kept": 1,
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "narrow",
+      "missed": 1,
+      "kept": 0,
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "protected": false,
+  "objective": "reproduce",
+  "history": []
+}

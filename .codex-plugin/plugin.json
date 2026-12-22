@@ -1,0 +1,20 @@
+{
+  "name": "cq-advisor-research",
+  "version": "0.32.0",
+  "description": "Offline decision support for choosing experiments under finite resources. Advisory research extension with no runtime audit authority.",
+  "author": {
+    "name": "CQ advisor research"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CQ Experiment Advisor",
+    "shortDescription": "Compare predictions, price experiments and identify unresolved decisions.",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Use the CQ experiment advisor to identify a low-cost test that could change the decision."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "direct": 10,
+  "recurring": 1,
+  "setup": 90,
+  "overhead": 0,
+  "low": 1,
+  "high": 100,
+  "objective": "ratio"
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "build73",
+  "current": true,
+  "reviewed": true,
+  "full_report": false,
+  "items": [
+    {
+      "id": "parser",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "estimate": 95,
+      "floor": 30
+    },
+    {
+      "id": "report",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "estimate": 90,
+      "floor": 90
+    }
+  ],
+  "limit": 3,
+  "history": []
+}

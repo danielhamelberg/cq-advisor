@@ -1,0 +1,13 @@
+{
+  "rows": {
+    "A": [100, 8, 400, 40, 1000, 800],
+    "B": [100, 40, 50, 20, 600, 500],
+    "C": [100, 2, 100, 30, 500, 300],
+    "D": [100, 12, 100, 14, 800, 200]
+  },
+  "briefs": [
+    "Give me the highest current conversion rate.",
+    "Find the biggest improvement in conversion in percentage points.",
+    "Choose the top performer."
+  ]
+}

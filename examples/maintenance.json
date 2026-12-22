@@ -1,0 +1,11 @@
+{
+    "case": {
+        "note": "The processor work target governs this patch. The earlier wait target is withdrawn.",
+        "cpu": [-10,19,-7],
+        "lag": [2,3,7],
+        "budget": 3,
+        "X": {"price":2,"readings":"010"},
+        "Y": {"price":1,"readings":"110"}
+    },
+    "objective": "C"
+}

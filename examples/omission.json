@@ -1,0 +1,10 @@
+{
+  "batches": [
+    {"n": 100, "wrong": 2, "caught": {"case": 2, "space": 0}, "false_alarm": {"case": 0, "space": 0}},
+    {"n": 100, "wrong": 30, "caught": {"case": 25, "space": 1}, "false_alarm": {"case": 0, "space": 0}}
+  ],
+  "prices": {"case": 2, "space": 1},
+  "budget": 3,
+  "reward": 10,
+  "penalty": 20
+}

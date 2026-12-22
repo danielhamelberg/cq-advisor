@@ -1,0 +1,11 @@
+{
+  "hypotheses": ["A+B", "A*B", "A+A", "B+B"],
+  "inputs": {"A": 2, "B": 2},
+  "tests": [
+    {"inputs": {"A": 3, "B": 2}, "cost": 1},
+    {"inputs": {"A": 2, "B": 4}, "cost": 1},
+    {"inputs": {"A": 4, "B": 5}, "cost": 3}
+  ],
+  "budget": 2,
+  "objective": "behavior"
+}

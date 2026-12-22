@@ -1,0 +1,11 @@
+{
+  "source": "counter",
+  "revision": 7,
+  "goal": "any_met",
+  "target": 5,
+  "outlets": [
+    {"name": "east", "blocks": [{"units": 4, "previous": 4}, {"units": 2, "previous": 1}]},
+    {"name": "west", "blocks": [{"units": 5, "previous": 3}]}
+  ],
+  "budget": 9
+}

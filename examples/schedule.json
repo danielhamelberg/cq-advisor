@@ -1,0 +1,11 @@
+{
+  "case": {
+    "note": "The community workshop should fit both goals in the same afternoon.",
+    "labels": ["access", "surplus"],
+    "meanings": ["places offered", "funds left for the next event"],
+    "budget": 3,
+    "jobs": [[0, 4, 3, 10, 0], [0, 4, 3, 0, 10], [0, 2, 1, 4, 5], [2, 4, 2, 5, 4]]
+  },
+  "contract": "outcome",
+  "tolerance": [1, 1]
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "routing-example",
+  "current": true,
+  "reviewed": true,
+  "budget": 2,
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "mode": "apply",
+  "groups": [
+    {
+      "id": "first",
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+      "fee": 1,
+      "rows": [
+        {
+          "id": "r1",
+          "votes": [
+            "A",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "r2",
+          "votes": [
+            "C",
+            "C",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "fee": 1,
+      "rows": [
+        {
+          "id": "r3",
+          "votes": [
+            "A",
+            "A",
+            "A"
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [],
+  "weight": 1
+}

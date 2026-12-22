@@ -1,0 +1,21 @@
+{
+  "case": {
+    "name": "merge_duration",
+    "current": "min(x,y)",
+    "logs": [
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        2,
+        5,
+        5
+      ]
+    ],
+    "budget": 2,
+    "price": 3
+  },
+  "observations": []
+}

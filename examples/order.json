@@ -1,0 +1,14 @@
+{
+  "source": "sample_export",
+  "revision": 1,
+  "budget": 2,
+  "hint": [
+    [
+      0,
+      false,
+      true
+    ]
+  ],
+  "strategy": "protected",
+  "history": []
+}

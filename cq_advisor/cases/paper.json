@@ -1,0 +1,141 @@
+{
+  "scope": "simulation",
+  "methods": [
+    "direct",
+    "cash",
+    "strict",
+    "moderate",
+    "small",
+    "round_trip"
+  ],
+  "cap": 4,
+  "setup": 0,
+  "overhead": 0,
+  "minimum_gain": 1,
+  "records": [
+    {
+      "unit": "event_a",
+      "seen": "narrow",
+      "count": 1,
+      "outcomes": [
+        [
+          105,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          105,
+          1
+        ],
+        [
+          105,
+          1
+        ],
+        [
+          103,
+          1
+        ],
+        [
+          105,
+          1
+        ]
+      ]
+    },
+    {
+      "unit": "event_b",
+      "seen": "narrow",
+      "count": 1,
+      "outcomes": [
+        [
+          96,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          96,
+          1
+        ],
+        [
+          96,
+          1
+        ],
+        [
+          98,
+          1
+        ],
+        [
+          96,
+          1
+        ]
+      ]
+    },
+    {
+      "unit": "event_c",
+      "seen": "wide",
+      "count": 1,
+      "outcomes": [
+        [
+          94,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          94,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          100,
+          1
+        ]
+      ]
+    },
+    {
+      "unit": "event_d",
+      "seen": "wide",
+      "count": 1,
+      "outcomes": [
+        [
+          97,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          98,
+          1
+        ],
+        [
+          100,
+          1
+        ]
+      ]
+    }
+  ]
+}

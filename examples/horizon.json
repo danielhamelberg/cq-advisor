@@ -1,0 +1,25 @@
+{
+  "objective": "Decide whether a process check is worth buying before routing three jobs",
+  "metric": "Expected completed work points minus all purchased checks",
+  "target": "Maximize net points without exceeding the shared three-point cap",
+  "budget": 3,
+  "prior": {"dry": 1, "wet": 1},
+  "jobs": [
+    {
+      "unchanged": {"price": 0, "gross": {"dry": 0, "wet": 0}},
+      "sample": {"price": 2, "gross": {"dry": 0, "wet": 0}, "yes": {"dry": 10, "wet": 90}}
+    },
+    {
+      "unchanged": {"price": 0, "gross": {"dry": 6, "wet": 0}},
+      "reroute": {"price": 0, "gross": {"dry": 0, "wet": 6}}
+    },
+    {
+      "unchanged": {"price": 0, "gross": {"dry": 6, "wet": 0}},
+      "reroute": {"price": 0, "gross": {"dry": 0, "wet": 6}}
+    },
+    {
+      "unchanged": {"price": 0, "gross": {"dry": 6, "wet": 0}},
+      "reroute": {"price": 0, "gross": {"dry": 0, "wet": 6}}
+    }
+  ]
+}

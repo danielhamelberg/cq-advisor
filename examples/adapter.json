@@ -1,0 +1,380 @@
+{
+  "now": 103,
+  "plan": {
+    "assessor": "f1bddddbb89bf0b707049addec03707055e79d2d4c9ef1135d72948f03e54c19",
+    "base": "751bbc009e4ccaff946a3bc62bf453a7b95af64a0e55530e8f1f4d031fa41822",
+    "candidates": [
+      "513a7768777572ee4836e3c13975a149196ea13e7c727be25e9f0254cf4b635e",
+      "5c372052cc8c0dcf851cd9a226c0a71da65918b4275629bd0872c4b959c14c5c",
+      "6ad21f9d2ea182f9fe66f7791944c3bfa4eb4281c1609ca95e82a89c65e6a413"
+    ],
+    "controls": {
+      "budget": {
+        "calls": 2,
+        "campaign_units": 3000,
+        "case_units": 200,
+        "tokens": 200,
+        "wall_ms": 1000
+      },
+      "data": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+      "model": "dce0d1e8cb323674697bc5e2d04baa7f96f8c9f0a891523f45984ebe2759fd63",
+      "rubric": "0a4417f09dee76a29a754d417e10d6a0630aba1f332f5ac2acce1a75d523cb56",
+      "runtime": "2d52cd9073053426a522ce4fb85745902ca2f9482e61774b7c1fa6c44a68931d",
+      "tools": "fb820f9ce611c76faf43866c47f10209f5bf67dbee3752c9f4fa8e69029f1b38"
+    },
+    "day": 100,
+    "groups": [
+      {
+        "group": "4b06c1c662428b01f740f5cf56afe6ddc056dc762a5c0aca2798bc507c524523",
+        "prompts": {
+          "original": "2ef89419780f92d1c2b71c26492ffd77c4de8e98324db0193833b12a7d25b148",
+          "reordered": "8dd9830c60eacae379a7753c4361829ca6c7f48a3b0953ceb2a7dee94858f871"
+        }
+      },
+      {
+        "group": "03ed299ee7e6e437f7c3b08fca657e62821d0f41d10c27f1359ac0cfbfc33c4b",
+        "prompts": {
+          "original": "efa8ea8625fcd7030407fcc21db01bb1ec76155e3796a234aaacb618616b9271",
+          "reordered": "b43e1de219b70006847631c2280cf4ca4076e219344e4c7406f0c6cc50c5105d"
+        }
+      }
+    ],
+    "producer": "c64256393a1ae49cb335d20f241df9dfbf191321323d2b68723fd7e22f1eeedd",
+    "schema": "adapter-plan-v1",
+    "scope": "synthetic-development"
+  },
+  "plan_pin": "3aa7e0eb4367a7174094d7573dc4e1458756c527ca60979c607e569065b5cae0",
+  "records": {
+    "arms": [
+      {
+        "method": "751bbc009e4ccaff946a3bc62bf453a7b95af64a0e55530e8f1f4d031fa41822",
+        "runs": [
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 0,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "2ef89419780f92d1c2b71c26492ffd77c4de8e98324db0193833b12a7d25b148",
+            "quality": 5000,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "7afdb04623db109f9a1c118aed94b2dfe6f72d63e119c3e9696ce0a72276bdf1",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 0,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "8dd9830c60eacae379a7753c4361829ca6c7f48a3b0953ceb2a7dee94858f871",
+            "quality": 5000,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "844e8084477f010f18bc77817f5c6f4ae629ea0f1e8377179daeafb6d7a715a7",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 0,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "efa8ea8625fcd7030407fcc21db01bb1ec76155e3796a234aaacb618616b9271",
+            "quality": 5000,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "3415861c677bacf5b42d1283a8430a8c33ce9b041a0910b4ece994c77ac82ca3",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 0,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "b43e1de219b70006847631c2280cf4ca4076e219344e4c7406f0c6cc50c5105d",
+            "quality": 5000,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "0c41d5ad20b41374f2705f4616cd67354ed13d4827ac0da9c03ea78321a6f423",
+            "wall_ms": 150
+          }
+        ],
+        "seen": [
+          "b78612c436a2212b721ac4bcc2330d034f8fab586f708ab9a8941815f8630545"
+        ],
+        "setup": {
+          "adaptation": 0,
+          "discovery": 20,
+          "selection": 0
+        }
+      },
+      {
+        "method": "513a7768777572ee4836e3c13975a149196ea13e7c727be25e9f0254cf4b635e",
+        "runs": [
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "2ef89419780f92d1c2b71c26492ffd77c4de8e98324db0193833b12a7d25b148",
+            "quality": 5400,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "e57d68cf289d700c1bb9a5fb1f190268ecb72c05c4794da5a050aeca30d68877",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "8dd9830c60eacae379a7753c4361829ca6c7f48a3b0953ceb2a7dee94858f871",
+            "quality": 4800,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "f6650fcddbceb84cbcfcde904640c287c1ce837c0f7ccc387a1b4cce6ff0c85d",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "efa8ea8625fcd7030407fcc21db01bb1ec76155e3796a234aaacb618616b9271",
+            "quality": 5400,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "d0de45d403d2277b2bdad5b599300ebde38619d614064ee0be8c9d0c6b57ce1f",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "b43e1de219b70006847631c2280cf4ca4076e219344e4c7406f0c6cc50c5105d",
+            "quality": 4800,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "004521f22063f7dfa193e139a75f1f6a344add144efd591a783c969316bcdee7",
+            "wall_ms": 150
+          }
+        ],
+        "seen": [
+          "b78612c436a2212b721ac4bcc2330d034f8fab586f708ab9a8941815f8630545"
+        ],
+        "setup": {
+          "adaptation": 80,
+          "discovery": 30,
+          "selection": 40
+        }
+      },
+      {
+        "method": "5c372052cc8c0dcf851cd9a226c0a71da65918b4275629bd0872c4b959c14c5c",
+        "runs": [
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "2ef89419780f92d1c2b71c26492ffd77c4de8e98324db0193833b12a7d25b148",
+            "quality": 5125,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "e2e7b27bb8e9470f0a1fb7e0bfad21d9ede12838bafc2258caff2c7e5b4533ec",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "8dd9830c60eacae379a7753c4361829ca6c7f48a3b0953ceb2a7dee94858f871",
+            "quality": 5125,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "49159e4e3ea39f7253cbd6cc1aac7ba772e71dfb2a02dd94cee383a6e88361f0",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "efa8ea8625fcd7030407fcc21db01bb1ec76155e3796a234aaacb618616b9271",
+            "quality": 5125,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "a97b7a848430c34b20ad064c115028593fd788574c25649bfa22a6306620c443",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "b43e1de219b70006847631c2280cf4ca4076e219344e4c7406f0c6cc50c5105d",
+            "quality": 5125,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "d6623ba7dcbda36bcb4935a93c9432a9484c38b8dbf300b25935b1509f6f108d",
+            "wall_ms": 150
+          }
+        ],
+        "seen": [
+          "b78612c436a2212b721ac4bcc2330d034f8fab586f708ab9a8941815f8630545"
+        ],
+        "setup": {
+          "adaptation": 0,
+          "discovery": 60,
+          "selection": 0
+        }
+      },
+      {
+        "method": "6ad21f9d2ea182f9fe66f7791944c3bfa4eb4281c1609ca95e82a89c65e6a413",
+        "runs": [
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "2ef89419780f92d1c2b71c26492ffd77c4de8e98324db0193833b12a7d25b148",
+            "quality": 5200,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "156d5ff3ec876b0797fc5d943ccd9d763d828234b6b155d27fcb5d903cad387e",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "8dd9830c60eacae379a7753c4361829ca6c7f48a3b0953ceb2a7dee94858f871",
+            "quality": 5200,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "6886ac153e7c95eace1fc929bc5f31173a158b3a66de665d0c350a6b6ea6c391",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "efa8ea8625fcd7030407fcc21db01bb1ec76155e3796a234aaacb618616b9271",
+            "quality": 5200,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "9f9333546242d08703ce495bf43f6faae15d811cd72f39cf84f85b6aee549834",
+            "wall_ms": 150
+          },
+          {
+            "calls": 1,
+            "charges": {
+              "assistance": 10,
+              "inference": 40,
+              "review": 10,
+              "tools": 4
+            },
+            "controls": "04e291ace630940435fcbe0d65272d24042d5726b0d104fc1a5b19ec66ca5a95",
+            "day": 101,
+            "prompt": "b43e1de219b70006847631c2280cf4ca4076e219344e4c7406f0c6cc50c5105d",
+            "quality": 5200,
+            "status": "ok",
+            "tokens": 110,
+            "trace": "37c906c8b44552e0b4f490d30da70bc445e995627462892c0480d9547a4849d8",
+            "wall_ms": 150
+          }
+        ],
+        "seen": [
+          "b78612c436a2212b721ac4bcc2330d034f8fab586f708ab9a8941815f8630545"
+        ],
+        "setup": {
+          "adaptation": 600,
+          "discovery": 150,
+          "selection": 450
+        }
+      }
+    ],
+    "assessor": "f1bddddbb89bf0b707049addec03707055e79d2d4c9ef1135d72948f03e54c19",
+    "day": 102,
+    "plan": "3aa7e0eb4367a7174094d7573dc4e1458756c527ca60979c607e569065b5cae0",
+    "schema": "adapter-review-v1"
+  },
+  "records_pin": "7f4b0170fe7cefe6c7420c096f2eed64681326ee799338c152ed4382e47882f2"
+}

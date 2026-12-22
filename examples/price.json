@@ -1,0 +1,12 @@
+{
+  "methods": [
+    {"name":"Routine","quality":40,"units":2,"setup":0},
+    {"name":"Targeted","quality":57,"units":4,"setup":3},
+    {"name":"Exhaustive","quality":66,"units":8,"setup":8}
+  ],
+  "baseline":"Routine",
+  "horizon":4,
+  "cap":42,
+  "interval":[0,10],
+  "ask":{"units":1,"fee":2}
+}

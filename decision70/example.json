@@ -1,0 +1,14 @@
+{
+  "scope": "training-v1",
+  "current": true,
+  "reviewed": true,
+  "plans": ["early", "late", "split"],
+  "promise": "people",
+  "budget": 4,
+  "sources": [
+    {"id": "west", "fee": 1, "outcomes": [[0, 12, 6], [9, 0, 6]]},
+    {"id": "east", "fee": 3, "outcomes": [[5, 0, 3], [0, 5, 3]]},
+    {"id": "office", "fee": 1, "outcomes": [[2, 1, 3]]}
+  ],
+  "history": []
+}

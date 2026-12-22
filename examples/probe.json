@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "scope": "example.v1",
+  "reviewed": true,
+  "limit": 2,
+  "explore": false,
+  "goals": [
+    "trim",
+    "length",
+    "title"
+  ],
+  "probes": [
+    {
+      "id": "first",
+      "forecasts": {
+        "trim": [
+          "storage"
+        ],
+        "length": [
+          "storage"
+        ]
+      }
+    },
+    {
+      "id": "again",
+      "forecasts": {
+        "trim": [
+          "storage"
+        ],
+        "length": [
+          "storage"
+        ]
+      }
+    },
+    {
+      "id": "new",
+      "forecasts": {
+        "title": [
+          "mapping"
+        ]
+      }
+    }
+  ],
+  "observations": []
+}

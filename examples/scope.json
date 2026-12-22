@@ -1,0 +1,8 @@
+{
+  "menus": {
+    "today": {"reach": ["A", "B"], "impact": ["B", "C"]},
+    "tomorrow": {"reach": ["A"], "impact": ["C"]}
+  },
+  "current": "today",
+  "contract": "decision"
+}

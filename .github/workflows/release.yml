@@ -1,0 +1,47 @@
+name: Publish existing release
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  fetch:
+    if: github.ref == 'refs/tags/v0.32.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: docs
+      - name: Require a successful public install test and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          success=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow download.yml --branch main --limit 1 --json conclusion,headSha --jq '.[0] | .conclusion + " " + .headSha')
+          test "$success" = "success $(git rev-parse HEAD)"
+          mkdir downloads
+          cd downloads
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
+          sha256sum --check ../docs/0.32.0.sha256
+          mkdir ../dist
+          cp cq_advisor-0.32.0-py3-none-any.whl cq_advisor-0.32.0.tar.gz ../dist/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: python-dist
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: fetch
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

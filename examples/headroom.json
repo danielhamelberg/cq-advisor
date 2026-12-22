@@ -1,0 +1,13 @@
+{
+  "scope": "simulation",
+  "methods": ["direct", "review"],
+  "cap": 11,
+  "setup": 1,
+  "overhead": 1,
+  "minimum_gain": 2,
+  "records": [
+    {"unit": "one", "seen": "unclear", "count": 2, "outcomes": [[5, 1], [6, 2]]},
+    {"unit": "two", "seen": "unclear", "count": 1, "outcomes": [[5, 1], [1, 2]]},
+    {"unit": "three", "seen": "clear", "count": 1, "outcomes": [[5, 1], null]}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "case": {
+    "objective": "Choose which model of cooling matches the readings",
+    "metric": "correct mechanism minus measurement cost",
+    "target": "distinguish the three declared predictions",
+    "budget": 0.1,
+    "prior": {
+      "fast": 0.35,
+      "slow": 0.45,
+      "stalled": 0.2
+    },
+    "decisions": {
+      "select_fast": {
+        "fast": 1,
+        "slow": 0,
+        "stalled": 0
+      },
+      "select_slow": {
+        "fast": 0,
+        "slow": 1,
+        "stalled": 0
+      },
+      "select_stalled": {
+        "fast": 0,
+        "slow": 0,
+        "stalled": 1
+      }
+    },
+    "probes": {
+      "initial": {
+        "cost": 0.01,
+        "predictions": {
+          "fast": "hot",
+          "slow": "hot",
+          "stalled": "hot"
+        }
+      },
+      "minute_five": {
+        "cost": 0.05,
+        "predictions": {
+          "fast": "cool",
+          "slow": "warm",
+          "stalled": "hot"
+        }
+      }
+    }
+  },
+  "objective_mode": "agreement"
+}

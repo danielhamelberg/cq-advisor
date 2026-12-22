@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "demo-v1",
+  "objective": "Restore a missing transform with at most two verified attempts",
+  "options": [
+    "A",
+    "B",
+    "C"
+  ],
+  "fees": [
+    1,
+    1,
+    1
+  ],
+  "limit": 2,
+  "slots": 2,
+  "reward": 10,
+  "worlds": [
+    {
+      "answer": "A",
+      "mass": 5,
+      "feedback": [
+        null,
+        "low",
+        "miss"
+      ]
+    },
+    {
+      "answer": "B",
+      "mass": 3,
+      "feedback": [
+        "miss",
+        null,
+        "miss"
+      ]
+    },
+    {
+      "answer": "C",
+      "mass": 2,
+      "feedback": [
+        "miss",
+        "high",
+        null
+      ]
+    }
+  ],
+  "current": true,
+  "reviewed": true,
+  "history": []
+}

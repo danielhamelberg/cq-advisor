@@ -1,0 +1,12 @@
+{
+  "source": "store_target_may",
+  "revision": 4,
+  "prices": [2, 5, 1, 3],
+  "order": [2, 3, 0, 1],
+  "receipts": [
+    {"source": "store_target_may", "revision": 4, "sensor": 0, "bit": true, "reference": "count 0"}
+  ],
+  "budget": 4,
+  "goal": "trace",
+  "probabilities": [300, 200, 400, 600]
+}

@@ -1,0 +1,51 @@
+{
+  "brief": {
+    "objective": "Reconstruct the numerical rule used by a batch job before correcting its documentation",
+    "metric": "one compatible expression among the declared alternatives",
+    "target": "all alternative expressions excluded"
+  },
+  "fields": [
+    "west",
+    "east",
+    "reserve"
+  ],
+  "domains": [
+    [
+      1,
+      3,
+      7
+    ],
+    [
+      1,
+      3,
+      7
+    ],
+    [
+      1,
+      3,
+      7
+    ]
+  ],
+  "examples": [
+    {
+      "input": [
+        3,
+        3,
+        3
+      ],
+      "value": 3,
+      "source": "dry-run/row1"
+    },
+    {
+      "input": [
+        7,
+        1,
+        7
+      ],
+      "value": 7,
+      "source": "dry-run/row2"
+    }
+  ],
+  "price": 0.03,
+  "budget": 0.06
+}

@@ -1,0 +1,8 @@
+{
+    "values": [15,23,23,23,23],
+    "price": 1,
+    "inspection": 4,
+    "accuracy": 80,
+    "prior": 50,
+    "hazard": 0
+}

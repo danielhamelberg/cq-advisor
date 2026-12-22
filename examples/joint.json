@@ -1,0 +1,14 @@
+{
+  "goals": ["Finish sooner", "Use less power"],
+  "situations": ["Express route available", "Express route closed"],
+  "weights": [[1, 3], [1, 3]],
+  "accepted": [
+      [["Express"], ["Standard"]],
+      [["Standard"], ["Standard"]]
+  ],
+  "evidence": [{"name": "Read the route status", "fee": 2, "signals": [1, 0]}],
+  "ask": 12,
+  "reward": 80,
+  "budget": 14,
+  "contract": "plan"
+}

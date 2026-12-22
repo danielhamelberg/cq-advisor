@@ -1,0 +1,65 @@
+{
+  "case": {
+    "objective": "Choose which service to repair before retrying an order",
+    "metric": "correct service identified less diagnostic cost",
+    "target": "one repair supported by all surviving explanations",
+    "budget": 0.11,
+    "prior": {
+      "cache": 0.45,
+      "worker": 0.45,
+      "queue": 0.1
+    },
+    "decisions": {
+      "restart_cache": {
+        "cache": 1,
+        "worker": 0,
+        "queue": 0
+      },
+      "restart_worker": {
+        "cache": 0,
+        "worker": 1,
+        "queue": 0
+      },
+      "drain_queue": {
+        "cache": 0,
+        "worker": 0,
+        "queue": 1
+      }
+    },
+    "probes": {
+      "heartbeat": {
+        "cost": 0.01,
+        "predictions": {
+          "cache": "ok",
+          "worker": "ok",
+          "queue": "late"
+        }
+      },
+      "trace": {
+        "cost": 0.02,
+        "predictions": {
+          "cache": "hit",
+          "worker": "miss",
+          "queue": "late"
+        }
+      },
+      "dump": {
+        "cost": 0.09,
+        "risk": 0.02,
+        "reversibility": 0.3,
+        "predictions": {
+          "cache": "C",
+          "worker": "W",
+          "queue": "Q"
+        }
+      }
+    }
+  },
+  "observations": [
+    {
+      "probe": "heartbeat",
+      "value": "ok",
+      "source": "development/monitor#1"
+    }
+  ]
+}

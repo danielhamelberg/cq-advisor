@@ -1,0 +1,10 @@
+{
+  "items": [
+    {"prob":80, "gain":12, "loss":32, "cost":1, "check":{"sensitivity":100,"false_positive":30,"fee":1}},
+    {"prob":40, "gain":28, "loss":12, "cost":1, "check":{"sensitivity":90,"false_positive":30,"fee":1}},
+    {"prob":60, "gain":16, "loss":16, "cost":2, "check":{"sensitivity":70,"false_positive":0,"fee":1}},
+    {"prob":40, "gain":28, "loss":28, "cost":3, "check":{"sensitivity":90,"false_positive":30,"fee":1}}
+  ],
+  "slots":2,
+  "budget":4
+}

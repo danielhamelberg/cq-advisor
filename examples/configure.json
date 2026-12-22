@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "compact": ["10-", "--1"],
+    "expanded": ["01-", "--1"]
+  },
+  "test": {"fixed": "--0", "fee": 1, "on": [1, 1, 0]},
+  "deliver": {"fixed": "---", "fee": 0, "on": [1, 1, 7]},
+  "objective": "satisfy",
+  "budget": 4
+}

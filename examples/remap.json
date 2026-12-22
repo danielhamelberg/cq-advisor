@@ -1,0 +1,14 @@
+{
+  "source":"rail",
+  "revision":7,
+  "records":[
+    {"source":"rail","revision":7,"x":["Xa","Xb","Xc","Xd","Xe"],"y":["X","Xa","Xb"]}
+  ],
+  "tests":[
+    {"x":["Aa","Ab","Bc","Bd","Ce"],"fee":1},
+    {"x":["Za","Zb","Yc","Zd","Ze"],"fee":2},
+    {"x":["Fa","Gb","Gc","Gd","Ge"],"fee":2}
+  ],
+  "budget":3,
+  "adaptive":true
+}

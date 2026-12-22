@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "report.v4",
+  "reviewed": true,
+  "deterministic": true,
+  "budget": 5,
+  "rows": [
+    {
+      "id": "gross",
+      "input": "invoice.7",
+      "expected": "120",
+      "cost": 2
+    },
+    {
+      "id": "net",
+      "input": "invoice.7",
+      "expected": "100",
+      "cost": 3
+    },
+    {
+      "id": "later",
+      "input": "invoice.8",
+      "expected": "90",
+      "cost": 1
+    }
+  ],
+  "observations": []
+}

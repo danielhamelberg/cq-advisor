@@ -1,0 +1,10 @@
+{
+  "case": {
+    "brief": "The board now prioritizes reach. The continuity project A must remain in this plan.",
+    "budget": 10,
+    "jobs": {"A":[2,1,1],"B":[5,8,11],"C":[4,3,8],"D":[4,3,8],"E":[3,9,2],"F":[3,4,2]},
+    "requires": [["E","B"]],
+    "excludes": [["B","C"]]
+  },
+  "frame": "S"
+}

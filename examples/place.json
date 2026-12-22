@@ -1,0 +1,10 @@
+{
+  "batch": [
+    {"weight": 4, "note": "Keep the last three digits of 4078", "current": "478", "change": "078"},
+    {"weight": 5, "note": "Alphabetize red, blue", "current": "blue, red", "change": "red, blue"},
+    {"weight": 8, "note": "Sum 9 and 11", "current": "19", "change": "20"},
+    {"weight": 6, "note": "Uppercase Leaf", "current": "LEAF", "change": "Leaf"},
+    {"weight": 7, "note": "Remove the final dot from a.b.", "current": "ab", "change": "a.b"},
+    {"weight": 3, "note": "Reverse 149", "current": "941", "change": "419"}
+  ]
+}

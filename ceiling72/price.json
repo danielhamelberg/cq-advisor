@@ -1,0 +1,25 @@
+{
+  "scope": "example",
+  "mode": "price",
+  "current": true,
+  "reviewed": true,
+  "limit": 1,
+  "targets": [
+    {
+      "id": "north",
+      "low": 2,
+      "high": 5
+    },
+    {
+      "id": "east",
+      "low": -1,
+      "high": 4
+    },
+    {
+      "id": "west",
+      "low": -2,
+      "high": 3
+    }
+  ],
+  "training_fee": 2
+}

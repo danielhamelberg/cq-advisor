@@ -1,0 +1,4 @@
+interface:
+  display_name: "CQ Experiment Advisor"
+  short_description: "Choose an informative next test or explain why to stop"
+  default_prompt: "Use $cq-experiment to compare what each explanation predicts and recommend the next useful action."

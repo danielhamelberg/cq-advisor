@@ -1,0 +1,15 @@
+{
+  "source":"rail",
+  "revision":7,
+  "records":[
+    {"source":"rail","revision":6,"x":["ABC","def","Ghi","Jkl","Mno"],"y":["Mno","def","Ghi"]},
+    {"source":"rail","revision":7,"x":["ABC","def","Ghi","Jkl","Mno"],"y":["ABC","def","Ghi"]}
+  ],
+  "proposal":"AUBLCN",
+  "tests":[
+    {"x":["abc","def","Ghi","Jkl","Mno"],"fee":1},
+    {"x":["ABC","DEF","Ghi","Jkl","Mno"],"fee":1},
+    {"x":["Abc","Def","Ghi","Jkl","Mno"],"fee":3}
+  ],
+  "budget":2
+}

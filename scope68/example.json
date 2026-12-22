@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "objective": "Identify the calculation used for each reported amount",
+  "scope": "sample-report-v1",
+  "mode": "separate",
+  "probes": [
+    "equal",
+    "spread"
+  ],
+  "jobs": [
+    {
+      "id": "summary",
+      "forecasts": [
+        {
+          "option": "mean",
+          "weight": 5,
+          "readings": [
+            4,
+            5
+          ]
+        },
+        {
+          "option": "minimum",
+          "weight": 3,
+          "readings": [
+            4,
+            2
+          ]
+        },
+        {
+          "option": "maximum",
+          "weight": 2,
+          "readings": [
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantity",
+      "forecasts": [
+        {
+          "option": "count",
+          "weight": 6,
+          "readings": [
+            2,
+            2
+          ]
+        },
+        {
+          "option": "sum",
+          "weight": 4,
+          "readings": [
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  ],
+  "benefit": 100,
+  "fee": 10,
+  "limit": 2,
+  "reviewed": true,
+  "current": true,
+  "history": []
+}

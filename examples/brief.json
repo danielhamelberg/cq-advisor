@@ -1,0 +1,28 @@
+{
+  "request": "Run more diagnostic calls",
+  "outcome": "make more evidence-supported repair decisions",
+  "metric": "correct repairs supported by observed traces per 100 cases",
+  "target": "at least 90 with no more false repairs",
+  "limit": "at most two read-only tests per case",
+  "baseline": "74 in a synthetic batch",
+  "bottleneck": "missing exception handling",
+  "assumption": "each case requires a second test",
+  "hard_constraint": "never change the running system during diagnosis",
+  "proxy": "trace count",
+  "record": [
+    {
+      "strategy": "collect more traces",
+      "source": "development/1",
+      "progress": 0,
+      "proxy_gain": 0.1,
+      "cost": 0.03
+    },
+    {
+      "strategy": "collect more traces",
+      "source": "development/2",
+      "progress": 0,
+      "proxy_gain": 0.2,
+      "cost": 0.04
+    }
+  ]
+}
