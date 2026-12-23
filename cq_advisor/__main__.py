@@ -9,6 +9,8 @@ import sys
 from . import __version__
 from .catalog import COMMANDS, describe
 
+MODULE_PROGRAM = "python -B -m cq_advisor"
+
 
 def unique(pairs):
     out = dict(pairs)
@@ -119,11 +121,22 @@ def dispatch(name, request, extra=()):
     return handler(request) if spec.whole_request else handler(**request)
 
 
-def help_text(name=None):
+def cli_description(item, name, program):
+    if program == MODULE_PROGRAM:
+        return item
+    return {
+        **item,
+        "usage": item["usage"].replace(MODULE_PROGRAM, program, 1),
+        "example_command": f"{program} --example {name}",
+        "guide_command": f"{program} --guide {name}",
+    }
+
+
+def help_text(name=None, *, program=MODULE_PROGRAM):
     if name is None:
         lines = [
             f"CQ Experiment Advisor {__version__} (offline, advisory only)",
-            "python -B -m cq_advisor [COMMAND] < request.json",
+            f"{program} [COMMAND] < request.json",
             "The default is plan. Use COMMAND --help for an example and limits.",
             "Use --catalog for the machine-readable index or --version for the release.",
             "Try --demo [debug|science|operations|business|paper], --search WORDS, --describe COMMAND, --guide COMMAND or --example COMMAND.",
@@ -131,20 +144,21 @@ def help_text(name=None):
         ]
         lines.extend(f"  {n:12} {COMMANDS[n].purpose}" for n in sorted(COMMANDS))
         return "\n".join(lines)
-    item = describe(name)
+    item = cli_description(describe(name), name, program)
     return "\n".join([
         item["purpose"], item["usage"],
         f"Pass one UTF-8 JSON object on stdin, at most {item['max_bytes']:,} bytes.",
-        f"Example input: {item['example']}", f"Guide: {item['guide']}",
+        f"Example input: {item.get('example_command', item['example'])}",
+        f"Guide: {item.get('guide_command', item['guide'])}",
         "Exit 2 means repair the request. Inspect the result even on exit 0.",
     ])
 
 
-def main():
+def main(*, program="cq-advisor"):
     args = sys.argv[1:]
     try:
         if args in (["--help"], ["-h"]):
-            print(help_text())
+            print(help_text(program=program))
             return 0
         if args == ["--version"]:
             print(__version__)
@@ -161,6 +175,7 @@ def main():
                 if args[0] == "--example":
                     print(json.dumps(json.loads(result["request_json"]), ensure_ascii=True))
                     return 0
+                result = cli_description(result, args[1], program)
             else:
                 raise ValueError("use --help for discovery flags")
             print(json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2))
@@ -176,7 +191,7 @@ def main():
         if name not in COMMANDS:
             raise ValueError("unknown command. Use --help for the available commands")
         if args[1:] in (["--help"], ["-h"]):
-            print(help_text(name))
+            print(help_text(name, program=program))
             return 0
         if len(args) > 1 and not (name == "retry" and len(args) == 3 and args[1] == "--protect"):
             raise ValueError("unexpected arguments. Use COMMAND --help for usage")
@@ -194,4 +209,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(program=MODULE_PROGRAM))
