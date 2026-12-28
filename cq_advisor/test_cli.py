@@ -1,14 +1,16 @@
 """Public contract checks, including invalid input through the real process."""
 
-from io import BytesIO
+from contextlib import redirect_stdout
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from . import __version__
-from .__main__ import dispatch, help_text, read_request
+from .__main__ import dispatch, help_text, main, read_request
 from .catalog import COMMANDS, describe
 
 
@@ -52,6 +54,33 @@ class PublicInterfaceTests(unittest.TestCase):
         self.reject("unlisted", data=b"")
         self.reject("retry", "--protect", data=b"")
         self.reject("frame", "ignored", data=b"")
+
+    def test_installed_discovery_suggests_runnable_commands(self):
+        def console(*args):
+            output = StringIO()
+            with patch.object(sys, "argv", ["cq-advisor", *args]), redirect_stdout(output):
+                self.assertEqual(main(), 0)
+            return output.getvalue()
+
+        self.assertIn("cq-advisor [COMMAND] < request.json", console("--help"))
+        help_output = console("retry", "--help")
+        self.assertIn("cq-advisor retry [--protect NAME]", help_output)
+        self.assertIn("cq-advisor --example retry", help_output)
+        self.assertIn("cq-advisor --guide retry", help_output)
+        self.assertNotIn(describe("retry")["example"], help_output)
+        self.assertNotIn(describe("retry")["guide"], help_output)
+
+        source = json.loads(cli("--describe", "plan"))
+        self.assertEqual(source["usage"], "python -B -m cq_advisor plan")
+        self.assertNotIn("example_command", source)
+        installed = json.loads(console("--describe", "plan"))
+        self.assertEqual(installed, {
+            **source, "usage": "cq-advisor plan",
+            "example_command": "cq-advisor --example plan",
+            "guide_command": "cq-advisor --guide plan",
+        })
+        self.assertEqual(json.loads(console("--example", "plan")), json.loads(installed["request_json"]))
+        self.assertTrue(json.loads(console("--guide", "plan"))["guide_text"].strip())
 
     def test_planner_alias_and_replay(self):
         raw = (ROOT / "examples/dispatch.json").read_bytes()
