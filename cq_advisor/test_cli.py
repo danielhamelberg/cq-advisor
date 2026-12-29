@@ -100,6 +100,26 @@ class PublicInterfaceTests(unittest.TestCase):
         d["case"]["budget"] = 1
         self.reject("replay", data=json.dumps(d).encode())
 
+    def test_noisy_plan_and_bound_replay(self):
+        raw = (ROOT / "examples/plan_noisy.json").read_bytes()
+        request = json.loads(raw)
+        out = json.loads(cli("plan", raw=raw))
+        self.assertEqual((out["probe"], out["ranking"][0]["net"]), ("sample", 0.175))
+        request["observations"].append(dict(probe="sample", value="pass", source="sample/1"))
+        done = json.loads(cli("plan", raw=json.dumps(request).encode()))
+        replay = dict(case=request["case"], records=[])
+        pin = json.loads(cli("replay", raw=json.dumps(replay).encode()))["case_id"]
+        replay["records"] = [dict(case_id=pin, observation=e) for e in request["observations"]]
+        checked = json.loads(cli("replay", raw=json.dumps(replay).encode()))
+        self.assertEqual(checked, dict(done, case_id=pin, comparison_gaps=[]))
+        self.assertEqual(done["posterior"]["clean_with_signal"], 16 / 21)
+        self.assertEqual((done["mode"], done["spent"]), ("unresolved", 0.11))
+        row = request["case"]["probes"]["sample"]["predictions"]
+        row["clean_with_signal"] = {"pass": 0.7, "fail": 0.3}
+        self.reject("replay", data=json.dumps(replay).encode())
+        self.reject("plan", data=raw.replace(b'"pass": 0.80', b'"pass": 0.80, "pass": 0.80'))
+        self.reject("plan", data=raw.replace(b'0.80', b'0.800000000000000001'))
+
     def test_no_trust_from_input(self):
         for command, key, value in (
             ("plan", "coverage", "bounded"), ("plan", "authority", True),

@@ -6,7 +6,7 @@ Start in a clean checkout with Python 3.11 or newer. Keep all environments, test
 python -B verify.py
 ```
 
-This checks source digests, syntax, JSON, local links, all 57 commands, 62 example runs, the unit suite and 228 legacy behavior checks. A checksum records byte identity. Confirm the origin separately. To exercise the installed wheel and the MCP adapter, use a fresh virtual environment and the same commands as [continuous integration](../.github/workflows/check.yml).
+This checks source digests, syntax, JSON, local links, all 57 commands, 63 example runs, the unit suite and 228 legacy behavior checks. A checksum records byte identity. Confirm the origin separately. To exercise the installed wheel and the MCP adapter, use a fresh virtual environment and the same commands as [continuous integration](../.github/workflows/check.yml).
 
 ## Maintainers
 

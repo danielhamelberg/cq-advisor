@@ -19,7 +19,7 @@ def check(ok, note):
 async def verify(directory, command, args, quick):
     from cq_advisor import __version__
     from cq_advisor.catalog import COMMANDS
-    from cq_advisor.agent import details
+    from cq_advisor.agent import bundled, details
 
     executable = shutil.which("cq-advisor", path=sysconfig.get_path("scripts"))
     check(executable, "missing installed CLI")
@@ -55,6 +55,12 @@ async def verify(directory, command, args, quick):
             expected = cli(name, raw=raw)
             actual = await call("cq_run",command=name,request_json=raw)
             check(actual == expected, name+" parity")
+        sample = json.loads(bundled("examples/plan_noisy.json"))
+        sample["observations"].append(dict(probe="sample", value="pass", source="demo/pass"))
+        raw = json.dumps(sample)
+        actual = await call("cq_run", command="plan", request_json=raw)
+        check(actual == cli("plan", raw=raw) and actual["posterior"]["clean_with_signal"] == 16 / 21
+              and actual["mode"] == "unresolved", "likelihood update")
         for raw in ('{"case":1,"case":2}', '{"observations":null}', '{"case":0.1234567890123456789}'):
             await call("cq_run",bad=True,command="plan",request_json=raw)
         await call("cq_describe",bad=True,command="../LICENSE")

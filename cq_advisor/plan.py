@@ -2,9 +2,11 @@
 
 from math import fsum, isfinite, lcm, log2
 from decimal import Decimal
+from fractions import Fraction
 
 EPS = 1e-10
 HISTORY_LIMIT = 128
+BRANCH_LIMIT = 2_000_000
 
 
 def require(ok, message):
@@ -33,7 +35,36 @@ def mapping(x, maximum, empty=False):
     )
 
 
-def validate(case):
+def distribution(prediction):
+    """Canonical probability law for one world, with zero-mass readings removed."""
+    if label(prediction):
+        return {prediction: 1}
+    require(
+        mapping(prediction, 64) and all(map(number, prediction.values())),
+        "expected a reading or a nonempty distribution of probabilities in [0,1]",
+    )
+    law = {x: Fraction(str(p)) for x, p in prediction.items() if p}
+    require(sum(law.values()) == 1, "reading probabilities must sum to one")
+    return law
+
+
+def channels(probes):
+    """Compile only probes that use the distribution form."""
+    result = {}
+    for key, test in probes.items():
+        row = test["predictions"]
+        if all(map(label, row.values())):
+            continue
+        laws, readings = {}, set()
+        for world, prediction in row.items():
+            laws[world] = distribution(prediction)
+            readings.update([prediction] if label(prediction) else prediction)
+        require(len(readings) <= 64, "at most 64 reading labels per probe")
+        result[key] = laws
+    return result
+
+
+def validate(case, *, deterministic=False):
     require(
         type(case) is dict
         and set(case)
@@ -80,10 +111,12 @@ def validate(case):
         row = test["predictions"]
         require(
             mapping(row, 64)
-            and row.keys() == prior.keys()
-            and all(map(label, row.values())),
+            and row.keys() == prior.keys(),
             "incomplete forecasts for " + name,
         )
+    laws = channels(case["probes"])
+    require(not deterministic or not laws, "this command requires deterministic string predictions")
+    return laws
 
 
 def partition(worlds, test):
@@ -93,17 +126,34 @@ def partition(worlds, test):
     return groups
 
 
-class _Planner:
-    """Compare exact prior-weighted payoffs without dividing at every branch.
+def entropy(probabilities):
+    return -fsum(p * log2(p) for p in probabilities if p)
 
-    Normalize the decimal spellings of the supplied numbers to one integer
-    scale. A node's score is its utility times its (unnormalized) prior mass.
-    Children can then be added directly. Only presentation and the entropy
-    tie-breaker need floating point.
+
+class _Planner:
+    """Compare exact probability-weighted payoffs without normalizing at every branch.
+
+    A node's score is its utility times its joint mass. Scale utilities and
+    charges to integers, then reserve a common denominator for each future
+    reading. Child scores can be added directly. Only presentation and the
+    information tie-breaker need floating point.
     """
 
-    def __init__(self, case, overhead=0):
+    def __init__(self, case, overhead=0, laws=None):
         self.probes = case.get("probes", {})
+        if laws is None:
+            laws = channels(self.probes)
+        self.factor = lcm(*(p.denominator for table in laws.values()
+                            for law in table.values() for p in law.values()))
+        self.likelihoods, self.noise = {}, {}
+        for key, table in laws.items():
+            self.likelihoods[key], self.noise[key] = {}, {}
+            for w, law in table.items():
+                self.likelihoods[key][w] = {
+                    x: p.numerator * (self.factor // p.denominator) for x, p in law.items()
+                }
+                self.noise[key][w] = entropy(map(float, law.values()))
+        self.work = 0
         inputs = {overhead, case.get("budget", 0), *case["prior"].values()}
         for row in case["decisions"].values():
             inputs.update(row.values())
@@ -120,7 +170,7 @@ class _Planner:
         self.loss = {k: units[t.get("risk", 0)] for k, t in self.probes.items()}
         self.weights = {w: units[p] for w, p in case["prior"].items()}
         self.payoff = {
-            k: {w: self.weights[w] * units[u] for w, u in row.items()}
+            k: {w: units[u] for w, u in row.items()}
             for k, row in sorted(case["decisions"].items())
         }
         self.ideal = {
@@ -128,18 +178,21 @@ class _Planner:
         }
         self.terminals = {}
 
-    def terminal(self, worlds, agreement):
-        group = tuple(worlds)
+    def terminal(self, weights, agreement):
+        # Two readings can preserve identical support while reversing the best action.
+        group = tuple(weights.items())
         if group not in self.terminals:
-            mass = sum(self.weights[w] for w in group)
-            perfect = sum(self.ideal[w] for w in group)
+            mass = sum(weights.values())
+            perfect = sum(m * self.ideal[w] for w, m in group)
             top, choice = -1, None
             for key, row in self.payoff.items():
-                score = sum(row[w] for w in group)
+                score = sum(m * row[w] for w, m in group)
                 if score > top:
                     top, choice = score, key
                     if top == perfect:
                         break
+            if self.likelihoods and len(self.terminals) >= 8192:
+                self.terminals.clear()
             self.terminals[group] = mass, perfect, top, choice
         mass, perfect, top, choice = self.terminals[group]
         # Every prior weight is strictly positive. A single action achieves
@@ -148,8 +201,38 @@ class _Planner:
             return mass, perfect, 0, None
         return mass, perfect, top, choice
 
-    def rank(self, worlds, remaining, available, depth, agreement, *, nested=False):
-        total, perfect, base, _ = self.terminal(worlds, agreement)
+    def observe(self, weights, key, reading):
+        # The common denominator cancels when replaying a single observed branch.
+        if key in self.likelihoods:
+            table = self.likelihoods[key]
+            return {w: m * table[w][reading] for w, m in weights.items() if reading in table[w]}
+        row = self.probes[key]["predictions"]
+        return {w: m for w, m in weights.items() if row[w] == reading}
+
+    def branches(self, weights, key):
+        parts = {}
+        if key in self.likelihoods:
+            table = self.likelihoods[key]
+            for w, mass in weights.items():
+                unit = mass // self.factor
+                for x, p in table[w].items():
+                    parts.setdefault(x, {})[w] = unit * p
+        else:
+            row = self.probes[key]["predictions"]
+            for w, mass in weights.items():
+                parts.setdefault(row[w], {})[w] = mass
+        if self.likelihoods:
+            self.work += sum(map(len, parts.values()))
+            require(self.work <= BRANCH_LIMIT, "likelihood search too large. Reduce depth or probes")
+        return parts
+
+    def rank(self, weights, remaining, available, depth, agreement, *, nested=False):
+        if not nested and self.likelihoods:
+            # Reserve one integer denominator per future reading. Each split then
+            # conserves mass exactly, even when some branches stop early.
+            reserve = self.factor ** depth
+            weights = {w: m * reserve for w, m in weights.items()}
+        total, perfect, base, _ = self.terminal(weights, agreement)
         scale = total * self.unit
         rows = []
         for key in available:
@@ -162,8 +245,14 @@ class _Planner:
             # Keep all affordable root options for the comparison report.
             if nested and charge >= perfect - base:
                 continue
-            parts = partition(worlds, t)
-            if nested and len(parts) == 1:
+            parts = self.branches(weights, key)
+            noisy = key in self.likelihoods
+            informative = len(parts) > 1
+            if noisy:
+                table = self.likelihoods[key]
+                first = table[next(iter(weights))]
+                informative = any(table[w] != first for w in weights)
+            if nested and not informative:
                 continue
             forecasts = {}
             gain, continuation = -base, 0
@@ -172,11 +261,13 @@ class _Planner:
                 gain += value
                 forecasts[reading] = dict(
                     probability=mass / total,
-                    surviving=group,
+                    surviving=list(group),
                     decision_if_stop=action,
                     value_if_stop=value / (mass * self.unit),
                 )
-                if depth > 1 and len(parts) > 1 and limit > value:
+                if noisy and not nested:
+                    forecasts[reading]["posterior"] = {w: m / mass for w, m in group.items()}
+                if depth > 1 and informative and limit > value:
                     extra, follow = self.rank(
                         group,
                         remaining - debit,
@@ -191,9 +282,11 @@ class _Planner:
                             next_probe=follow[0]["probe"],
                             extra_net=extra / (mass * self.unit),
                         )
-            bits = -fsum(
-                f["probability"] * log2(f["probability"]) for f in forecasts.values()
-            )
+            bits = entropy(f["probability"] for f in forecasts.values())
+            if noisy:
+                # I(world; reading) discounts unpredictable but uninformative noise.
+                conditional = fsum(m / total * self.noise[key][w] for w, m in weights.items())
+                bits = max(0.0, bits - conditional) if informative else 0.0
             net = gain + continuation - charge
             row = dict(
                 probe=key,
@@ -222,7 +315,8 @@ class _Planner:
 def best(case, worlds, require_agreement=False):
     """Return conditional utility and deterministic representative of the argmax."""
     planner = _Planner(case)
-    mass, _, score, choice = planner.terminal(worlds, require_agreement)
+    weights = {w: planner.weights[w] for w in worlds}
+    mass, _, score, choice = planner.terminal(weights, require_agreement)
     return score / (mass * planner.unit), choice
 
 
@@ -231,7 +325,8 @@ def rank(case, worlds, remaining, available, overhead, depth, require_agreement)
     planner = _Planner(case, overhead)
     num, den = money(remaining).as_integer_ratio()
     _, rows = planner.rank(
-        worlds, num * planner.unit // den, available, depth, require_agreement
+        {w: planner.weights[w] for w in worlds}, num * planner.unit // den,
+        available, depth, require_agreement
     )
     return rows
 
@@ -247,7 +342,7 @@ def advise(
     shortlist=False,
 ):
     """Replay observations, preserving unresolved evidence and contradictory readings."""
-    validate(case)
+    laws = validate(case)
     require(type(shortlist) is bool, "invalid shortlist preference")
     require(
         type(depth) is int and depth in (1, 2, 3),
@@ -267,10 +362,10 @@ def advise(
         type(observations) in (list, tuple) and len(observations) <= HISTORY_LIMIT,
         "invalid history",
     )
-    worlds = sorted(case["prior"])
     available = set(case["probes"])
     sources, issues, trace = set(), [], []
-    planner = _Planner(case, overhead)
+    planner = _Planner(case, overhead, laws)
+    weights = {w: planner.weights[w] for w in sorted(case["prior"])}
     spent = 0
     for event in observations:
         require(
@@ -296,18 +391,19 @@ def advise(
             trace.append(dict(event, eliminated=0))
             continue
         if key not in available:
-            issues.append("repeated deterministic probe")
+            issues.append("repeated probe" if key in laws else "repeated deterministic probe")
         if not t.get("eligible", True):
             issues.append("excluded experiment")
         available.discard(key)
         if state == "unavailable":
             trace.append(dict(event, eliminated=0))
             continue
-        before = len(worlds)
-        worlds = [w for w in worlds if t["predictions"][w] == event["value"]]
-        if not worlds:
+        before = len(weights)
+        weights = planner.observe(weights, key, event["value"])
+        if not weights:
             issues.append("reading contradicts forecasts or prior observations")
-        trace.append(dict(event, eliminated=before - len(worlds)))
+        trace.append(dict(event, eliminated=before - len(weights)))
+    worlds = list(weights)
     remaining = planner.budget - spent
     slots = HISTORY_LIMIT - len(observations)
     horizon = min(depth, slots)
@@ -334,18 +430,19 @@ def advise(
         issues=issues,
         ranking=[],
     )
+    if laws:
+        result["assumption"] = "distinct probe readings are conditionally independent given the world"
     if coverage == "challenged":
         issues.append(
             "repair missing mechanisms or disputed forecasts before selection"
         )
     if issues:
         return result
-    total, perfect, base, terminal = planner.terminal(worlds, False)
-    posterior = {w: planner.weights[w] / total for w in worlds}
+    total, perfect, base, terminal = planner.terminal(weights, False)
+    posterior = {w: m / total for w, m in weights.items()}
     common = base == perfect
     regret = max(
-        (planner.ideal[w] - planner.payoff[terminal][w])
-        / (planner.weights[w] * planner.unit)
+        (planner.ideal[w] - planner.payoff[terminal][w]) / planner.unit
         for w in worlds
     )
     result.update(
@@ -362,7 +459,7 @@ def advise(
         return result
     # With exactly two deterministic worlds, useful experiments all lead to
     # the same two singleton posteriors. Only their charges and risk differ.
-    if shortlist and len(worlds) == 2:
+    if shortlist and len(worlds) == 2 and available.isdisjoint(laws):
         a, b = worlds
         keys = []
         affordable = False
@@ -393,7 +490,7 @@ def advise(
             )
             return result
         available = {min(keys)[-1]}
-    net, rows = planner.rank(worlds, remaining, available, horizon, agreement)
+    net, rows = planner.rank(weights, remaining, available, horizon, agreement)
     result["ranking"] = rows
     if net > 0:
         result.update(

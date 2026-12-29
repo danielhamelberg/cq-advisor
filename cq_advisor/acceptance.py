@@ -3,7 +3,7 @@
 from fractions import Fraction
 from functools import lru_cache
 from math import log2
-from .plan import advise, number, partition, require
+from .plan import advise, number, partition, require, validate
 
 
 def rational(x):
@@ -24,6 +24,7 @@ def compare(
     require(type(depth) is int and depth in (1, 2), "depth must be one or two")
     require(coverage in ("unspecified", "challenged"), "unexpected coverage")
     # Keep one evidence interpreter. Ignore its forced-action ranking.
+    validate(case, deterministic=True)
     checked = advise(case, observations, depth=1, coverage=coverage)
     report = {
         k: checked[k]

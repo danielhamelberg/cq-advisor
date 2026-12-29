@@ -10,7 +10,8 @@ from .catalog import COMMANDS, describe
 
 # Common goal words that are absent from concise command names.
 KEYWORDS = {
-    "plan": "debug diagnose troubleshooting next experiment test hypotheses uncertainty cost information gain",
+    "plan": ("debug diagnose troubleshooting next experiment test hypotheses uncertainty cost information gain "
+             "noisy probabilistic likelihood likelihoods bayesian posterior"),
     "replay": "receipts evidence history observations verify",
     "frame": "goal objective assumptions constraints stagnation bottleneck",
     "headroom": "profit strategy backtest trading performance improvement upper bound replay",

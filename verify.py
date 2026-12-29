@@ -41,6 +41,7 @@ SPECIAL = {
     "retry": {"status": "suggest", "action": "B", "net": "83/10"},
 }
 VARIANTS = [
+    ("plan", "examples/plan_noisy.json", "experiment"),
     ("derive", "examples/roles.json", "experiment"),
     ("handoff", "examples/handoff_revised.json", "unresolved"),
     ("order", "examples/order_checked.json", "inactive"),

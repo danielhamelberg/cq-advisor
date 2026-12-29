@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from itertools import combinations
-from .plan import advise, money, require
+from .plan import advise, money, require, validate
 
 
 def inspect(case, observations=(), *, depth=3, overhead=0, coverage="unspecified"):
@@ -12,6 +12,7 @@ def inspect(case, observations=(), *, depth=3, overhead=0, coverage="unspecified
     subset can be queried in its listed order. Each witness is conditional on
     that world, never a strategy guaranteed to work in all worlds.
     """
+    validate(case, deterministic=True)
     base = advise(
         case,
         observations,
