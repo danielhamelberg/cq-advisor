@@ -39,7 +39,7 @@ def update(case, events, *, cache=None, now=0, context=None):
         reused=0,
     )
     try:
-        validate(case)
+        validate(case, deterministic=True)
         require(
             type(context) is dict
             and set(context) == {"revision", "provenance", "assumptions"}

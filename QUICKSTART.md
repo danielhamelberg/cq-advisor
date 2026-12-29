@@ -27,6 +27,21 @@ python3 -B -m cq_advisor replay < examples/replay.json
 
 Use `--catalog` for JSON listing every command, example, guide and byte limit. Use `--version` to identify the release. The default without a subcommand is still `plan`. A process exit of 2 requests input repair. On exit 0 inspect the reported mode, status or advice, including any unresolved result. Always retain external receipts and costs. Read the [release notes](RELEASE-NOTES.md) before resuming earlier work.
 
+## What if a sample can give a false positive?
+
+Run the [synthetic example](examples/plan_noisy.json) from this source checkout. The published 0.32.0 wheel predates likelihood support in `plan` and `replay`. On Linux or macOS, use `python3 -B -m cq_advisor plan < examples/plan_noisy.json` for the first call. In PowerShell, try both steps.
+
+```powershell
+$request = Get-Content -Raw examples/plan_noisy.json | ConvertFrom-Json
+$request | ConvertTo-Json -Depth 12 | py -3.12 -B -m cq_advisor plan
+$request.observations += @{probe='sample'; value='pass'; source='synthetic/sample'}
+$request | ConvertTo-Json -Depth 12 | py -3.12 -B -m cq_advisor plan
+```
+
+The recorded screen rules out invalid data. The two remaining explanations are equally likely. The sample passes 80% of the time with a signal and 25% without one. Its predicted pass probability is 0.525. If forced to choose, expected accuracy rises from 0.50 to 0.775, a gross gain of 0.275. Paying 0.10 leaves a net gain of 0.175.
+
+The second call simulates a pass. The probability of a signal rises to about 0.7619. Both explanations survive, so `best_if_forced` is `proceed`, `decision` stays null and the mode is `unresolved`. See the [forecast and evidence rules](skills/cq-experiment/reference.md#other-commands) before using real observations.
+
 ## How can I limit the cost of a bad forecast?
 
 Use [allowance](ALLOWANCE-GUIDE.md) for a reliable subset service checking successive groups of three. Reserve the cost of every possible continuation, including repeated item charges. Prefer the full report when available.

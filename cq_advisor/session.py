@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from .plan import HISTORY_LIMIT, advise, label, require, validate
+from .plan import HISTORY_LIMIT, advise, distribution, label, require, validate
 
 
 def fingerprint(case, settings):
@@ -55,12 +55,13 @@ def replay(case, records, *, settings=None, registry=None, reference=None):
         for k, row in reference.items():
             require(
                 type(row) is dict
-                and set(row) == set(registry)
-                and all(map(label, row.values())),
+                and set(row) == set(registry),
                 "incomplete reference forecasts",
             )
-            for w in sorted(set(row) & set(case["prior"])):
-                if case["probes"][k]["predictions"][w] != row[w]:
+            expected = case["probes"][k]["predictions"]
+            for w in sorted(row):
+                law = distribution(row[w])
+                if w in expected and distribution(expected[w]) != law:
                     gaps.append(["forecast", k, w])
         coverage = "bounded"
     if gaps:

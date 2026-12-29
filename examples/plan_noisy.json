@@ -1,0 +1,38 @@
+{
+  "case": {
+    "objective": "Decide whether a full evaluation is justified",
+    "metric": "correct decision less test costs",
+    "target": "proceed only for clean data with a signal",
+    "budget": 0.11,
+    "prior": {
+      "invalid": 0.2,
+      "clean_with_signal": 0.4,
+      "clean_no_signal": 0.4
+    },
+    "decisions": {
+      "proceed": {"invalid": 0, "clean_with_signal": 1, "clean_no_signal": 0},
+      "hold": {"invalid": 1, "clean_with_signal": 0, "clean_no_signal": 1}
+    },
+    "probes": {
+      "screen": {
+        "cost": 0.01,
+        "predictions": {
+          "invalid": "fail",
+          "clean_with_signal": "pass",
+          "clean_no_signal": "pass"
+        }
+      },
+      "sample": {
+        "cost": 0.1,
+        "predictions": {
+          "invalid": "invalid",
+          "clean_with_signal": {"pass": 0.80, "fail": 0.20},
+          "clean_no_signal": {"pass": 0.25, "fail": 0.75}
+        }
+      }
+    }
+  },
+  "observations": [
+    {"probe": "screen", "value": "pass", "source": "synthetic/screen"}
+  ]
+}
